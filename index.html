@@ -521,7 +521,7 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
         if(!winFired.current){
           winFired.current=true;
           try{const au=window.__qdddAudio;au&&au.playCookieWin&&au.playCookieWin();}catch{}
-          window.setTimeout(()=>{try{n&&n();}catch{}},480);
+          window.setTimeout(()=>{try{winFired.current&&n&&n();}catch{}},480);
         }
       }
     };
@@ -574,7 +574,6 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
   return F.jsx("div",{
     className:"fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#060E1F]/78 backdrop-blur-xs animate-fade-soft",
     role:"dialog","aria-modal":"true","aria-labelledby":"prayer-title",
-    onClick:r,
     children:F.jsxs("div",{
       style:{
         width:"100%",maxWidth:"600px",maxHeight:"92vh",overflowY:"auto",
@@ -651,7 +650,7 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
                 setLanternPos({x:Math.max(80,Math.min(280,pt.x)),y:Math.max(36,Math.min(148,pt.y))});
               }
             },
-            onPointerUp:ev=>{
+            onPointerUp:ev=>{try{svgRef.current&&svgRef.current.hasPointerCapture(ev.pointerId)&&svgRef.current.releasePointerCapture(ev.pointerId);}catch{}
               const pt=toPt(ev);
               if(step==="candles"&&dragCandle){
                 let hit=-1,best=34;
@@ -677,7 +676,7 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
                 else{setLanternPos({x:180,y:126});}
               }
             },
-            onPointerCancel:()=>{setDragCandle(null);setDraggingMatch(false);dragBell.current=false;setBellPull(0);setDraggingLantern(false);},
+            onPointerCancel:ev=>{try{svgRef.current&&svgRef.current.hasPointerCapture(ev.pointerId)&&svgRef.current.releasePointerCapture(ev.pointerId);}catch{}setDragCandle(null);setDraggingMatch(false);dragBell.current=false;setBellPull(0);setDraggingLantern(false);},
             children:[
               F.jsxs("defs",{children:[
                 F.jsxs("linearGradient",{id:"qPrOak",x1:"0%",y1:"0%",x2:"0%",y2:"100%",children:[F.jsx("stop",{offset:"0%",stopColor:"#7A4C2C"}),F.jsx("stop",{offset:"55%",stopColor:"#4E2E1A"}),F.jsx("stop",{offset:"100%",stopColor:"#2B180D"})]}),
@@ -734,7 +733,7 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
                 [182,194,206].map(ry=>F.jsx("line",{x1:"76",y1:ry,x2:"284",y2:ry,stroke:"#3F2513",strokeWidth:"1.4"},ry)),
                 SLOTS.map((sl,idx)=>!placed[idx]&&!(dragCandle&&dragCandle.idx===idx)&&F.jsxs("g",{
                   style:{cursor:"grab"},
-                  onPointerDown:ev=>{ev.preventDefault();ev.stopPropagation();const pt=toPt(ev);setDragCandle({idx,x:pt.x,y:pt.y});},
+                  onPointerDown:ev=>{ev.preventDefault();ev.stopPropagation();try{svgRef.current&&svgRef.current.setPointerCapture(ev.pointerId);}catch{}const pt=toPt(ev);setDragCandle({idx,x:pt.x,y:pt.y});},
                   children:[
                     F.jsx("rect",{x:sl.bx-7,y:202-sl.h*0.58,width:"14",height:sl.h*0.58,rx:"2.5",fill:"url(#qPrWax)",stroke:"#F5B942",strokeWidth:"1.2"}),
                     F.jsx("line",{x1:sl.bx,y1:202-sl.h*0.58,x2:sl.bx,y2:196-sl.h*0.58,stroke:"#4A423A",strokeWidth:"1.8"})
@@ -754,7 +753,7 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
                 F.jsxs("g",{
                   transform:`translate(${matchPos.x},${matchPos.y}) rotate(${mDeg})`,
                   style:{cursor:"grab"},
-                  onPointerDown:ev=>{ev.preventDefault();ev.stopPropagation();setDraggingMatch(true);const pt=toPt(ev);lastMatchPt.current=pt;setMatchPos(pt);},
+                  onPointerDown:ev=>{ev.preventDefault();ev.stopPropagation();try{svgRef.current&&svgRef.current.setPointerCapture(ev.pointerId);}catch{}setDraggingMatch(true);const pt=toPt(ev);lastMatchPt.current=pt;setMatchPos(pt);},
                   children:[
                     F.jsx("rect",{x:"-2.2",y:"-24",width:"4.4",height:"40",rx:"1.5",fill:"#E6C392",stroke:"#8F6638",strokeWidth:"0.8"}),
                     F.jsx("ellipse",{cx:"0",cy:"-26",rx:"3.6",ry:"5",fill:matchLit?"#38261E":"#B8343A",stroke:"#4A1618",strokeWidth:"0.8"}),
@@ -781,7 +780,7 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
                 // Golden bell rope attached directly to exact lever tip eye-ring!
                 F.jsxs("g",{
                   style:{cursor:bellRings<2?"grab":"default"},
-                  onPointerDown:ev=>{if(bellRings<2){ev.preventDefault();ev.stopPropagation();dragBell.current=true;bellStartY.current=toPt(ev).y;bellFired.current=false;}},
+                  onPointerDown:ev=>{if(bellRings<2){ev.preventDefault();ev.stopPropagation();try{svgRef.current&&svgRef.current.setPointerCapture(ev.pointerId);}catch{}dragBell.current=true;bellStartY.current=toPt(ev).y;bellFired.current=false;}},
                   children:[
                     F.jsx("line",{x1:leverTipX.toFixed(1),y1:leverTipY.toFixed(1),x2:leverTipX.toFixed(1),y2:String(126+bellPull),stroke:"#E7BC67",strokeWidth:"5",strokeLinecap:"round"}),
                     F.jsx("line",{x1:leverTipX.toFixed(1),y1:leverTipY.toFixed(1),x2:leverTipX.toFixed(1),y2:String(126+bellPull),stroke:"#A87526",strokeWidth:"1.2",strokeDasharray:"4 4"}),
@@ -803,7 +802,7 @@ function ye({alreadyEarned:e,onPlayChime:t,onWin:n,onClose:r}){
                   F.jsxs("g",{
                     transform:`translate(${lx},${ly}) scale(${sc})`,
                     style:{cursor:rising?"default":"grab"},
-                    onPointerDown:ev=>{if(!rising){ev.preventDefault();ev.stopPropagation();setDraggingLantern(true);}},
+                    onPointerDown:ev=>{if(!rising){ev.preventDefault();ev.stopPropagation();try{svgRef.current&&svgRef.current.setPointerCapture(ev.pointerId);}catch{}setDraggingLantern(true);}},
                     children:[
                       F.jsx("circle",{cx:"0",cy:"0",r:"42",fill:"url(#qPrLanternGlow)",style:{pointerEvents:"none"}}),
                       F.jsx("path",{d:"M-18 -20 Q0 -28 18 -20 L13 18 L-13 18 Z",fill:"url(#qPrLantern)",stroke:"#B56422",strokeWidth:"1.4"}),
@@ -2304,7 +2303,6 @@ if(ae.sort((e,t)=>e.y-t.y),ae.forEach(e=>e.draw()),C.particles.forEach(e=>{let n
   return F.jsx("div",{
     className:"fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#071022]/74 backdrop-blur-xs animate-fade-soft",
     role:"dialog","aria-modal":"true","aria-labelledby":"clock-title",
-    onClick:i,
     children:F.jsxs("div",{
       style:{
         width:"100%",maxWidth:"560px",maxHeight:"92vh",overflowY:"auto",
@@ -2592,7 +2590,6 @@ if(ae.sort((e,t)=>e.y-t.y),ae.forEach(e=>e.draw()),C.particles.forEach(e=>{let n
   return F.jsx("div",{
     className:"fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#071022]/74 backdrop-blur-xs animate-fade-soft",
     role:"dialog","aria-modal":"true","aria-labelledby":"cocoa-title",
-    onClick:i,
     children:F.jsxs("div",{
       style:{
         width:"100%",maxWidth:"560px",maxHeight:"92vh",overflowY:"auto",
@@ -3676,7 +3673,6 @@ function Ea({openedIds:e,cookieEarned:t,candleEarned:n,cocoaEarned:r,bellEarned:
   return F.jsx("div",{
     className:"fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#071022]/72 backdrop-blur-xs animate-fade-soft",
     role:"dialog","aria-modal":"true","aria-labelledby":"snowman-title",
-    onClick:s,
     children:F.jsxs("div",{
       style:{
         width:"100%",maxWidth:"580px",maxHeight:"92vh",overflowY:"auto",
@@ -4193,7 +4189,6 @@ var oo=34,so=.08;function co({onJoystick:e,nearby:t,onInteract:n}){let r=E.useRe
   return F.jsx("div",{
     className:"fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#071022]/78 backdrop-blur-xs animate-fade-soft",
     role:"dialog","aria-modal":"true","aria-labelledby":"bakery-title",
-    onClick:r,
     children:F.jsxs("div",{
       style:{
         width:"100%",maxWidth:"630px",maxHeight:"93vh",overflowY:"auto",
