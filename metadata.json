@@ -1,0 +1,6 @@
+{
+  "name": "Quảng Trường Đêm Đông",
+  "description": "Không gian 2D minh họa ấm áp với dãy nhà phủ tuyết, nhiệm vụ thu thập 6 kỉ vật cùng tiểu đông quơ, minigame trượt ván đuổi theo ông già Noel và xuất bản HTML tự chạy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
